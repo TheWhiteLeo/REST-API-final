@@ -31,6 +31,10 @@ artifacts/
 # ASP.NET Scaffolding
 ScaffoldingReadMe.txt
 
+# IDE
+.idea
+.vs
+
 # NuGet Packages
 *.nupkg
 # NuGet Symbol Packages
