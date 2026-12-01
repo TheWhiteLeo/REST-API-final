@@ -1,0 +1,61 @@
+@ApiHost = http://localhost:5272
+
+### List genres
+GET {{ApiHost}}/genres
+Accept: application/json
+
+### Create genre
+POST {{ApiHost}}/genres
+Content-Type: application/json
+
+{
+  "name": "Action"
+}
+
+### Get genre by id
+GET {{ApiHost}}/genres/00000000-0000-0000-0000-000000000001
+Accept: application/json
+
+### List games with assigned genres
+GET {{ApiHost}}/games
+Accept: application/json
+
+### Create game
+POST {{ApiHost}}/games
+Content-Type: application/json
+
+{
+  "title": "The Witcher 3: Wild Hunt",
+  "description": "Story-driven open-world RPG set in a dark fantasy universe.",
+  "genreIds": [
+    "00000000-0000-0000-0000-000000000001"
+  ],
+  "attributes": {
+    "releaseYear": 2015,
+    "developer": "CD Projekt Red",
+    "publisher": "CD Projekt",
+    "ageRating": "18+"
+  }
+}
+
+### Update game
+PUT {{ApiHost}}/games
+Content-Type: application/json
+
+{
+  "id": "00000000-0000-0000-0000-000000000002",
+  "title": "The Witcher 3: Complete Edition",
+  "description": "Updated edition including all expansions.",
+  "genreIds": [
+    "00000000-0000-0000-0000-000000000001"
+  ],
+  "attributes": {
+    "releaseYear": 2016,
+    "developer": "CD Projekt Red",
+    "publisher": "CD Projekt",
+    "ageRating": "18+"
+  }
+}
+
+### Delete game
+DELETE {{ApiHost}}/games/00000000-0000-0000-0000-000000000002
