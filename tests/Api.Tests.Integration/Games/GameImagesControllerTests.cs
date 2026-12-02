@@ -62,7 +62,7 @@ public class GameImagesControllerTests : BaseIntegrationTest, IAsyncLifetime
 
         var responseDto = await response.Content.ReadFromJsonAsync<GameImageDto>();
         responseDto.Should().NotBeNull();
-        responseDto!.Id.Should().NotBeEmpty();
+        responseDto.Id.Should().NotBeEmpty();
         responseDto.GameId.Should().Be(_existingGame.Id.Value);
         responseDto.OriginalName.Should().Be("box-art.png");
         responseDto.FilePath.Should().Be($"{_existingGame.Id.Value}/{responseDto.Id}.png");
@@ -72,7 +72,7 @@ public class GameImagesControllerTests : BaseIntegrationTest, IAsyncLifetime
             .FirstOrDefaultAsync(x => x.Id == new GameImageId(responseDto.Id));
 
         dbImage.Should().NotBeNull();
-        dbImage!.OriginalName.Should().Be("box-art.png");
+        dbImage.OriginalName.Should().Be("box-art.png");
         dbImage.GameId.Should().Be(_existingGame.Id);
     }
 
@@ -108,7 +108,7 @@ public class GameImagesControllerTests : BaseIntegrationTest, IAsyncLifetime
 
         var problem = await response.Content.ReadFromJsonAsync<ValidationProblemDetails>();
         problem.Should().NotBeNull();
-        problem!.Errors.Should().NotBeEmpty();
+        problem.Errors.Should().NotBeEmpty();
     }
 
     [Fact]
@@ -126,7 +126,7 @@ public class GameImagesControllerTests : BaseIntegrationTest, IAsyncLifetime
 
         var problem = await response.Content.ReadFromJsonAsync<ValidationProblemDetails>();
         problem.Should().NotBeNull();
-        problem!.Errors.Should().NotBeEmpty();
+        problem.Errors.Should().NotBeEmpty();
     }
 
     private static MultipartFormDataContent CreateMultipartContent(string fileName, byte[] bytes)

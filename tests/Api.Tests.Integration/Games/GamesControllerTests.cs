@@ -74,7 +74,7 @@ public class GamesControllerTests : BaseIntegrationTest, IAsyncLifetime
 
         var games = await response.Content.ReadFromJsonAsync<List<GameDto>>();
         games.Should().NotBeNull();
-        games!.Should().HaveCount(2);
+        games.Should().HaveCount(2);
 
         var first = games.Single(g => g.Id == _existingGame.Id.Value);
         first.Title.Should().Be(_existingGame.Title);
@@ -103,7 +103,7 @@ public class GamesControllerTests : BaseIntegrationTest, IAsyncLifetime
 
         var responseDto = await response.Content.ReadFromJsonAsync<GameDto>();
         responseDto.Should().NotBeNull();
-        responseDto!.Id.Should().NotBeEmpty();
+        responseDto.Id.Should().NotBeEmpty();
         responseDto.Title.Should().Be(_newGame.Title);
         responseDto.Description.Should().Be(_newGame.Description);
         responseDto.Attributes.Should().Be(GameAttributesDto.FromDomainModel(_newGame.Attributes));
@@ -115,7 +115,7 @@ public class GamesControllerTests : BaseIntegrationTest, IAsyncLifetime
             .FirstOrDefaultAsync(g => g.Id == new GameId(responseDto.Id));
 
         dbGame.Should().NotBeNull();
-        dbGame!.Title.Should().Be(_newGame.Title);
+        dbGame.Title.Should().Be(_newGame.Title);
         dbGame.Description.Should().Be(_newGame.Description);
         dbGame.Attributes.Should().Be(_newGame.Attributes);
         dbGame.Genres!.Select(x => x.GenreId).Should().BeEquivalentTo([_secondGenre.Id, _thirdGenre.Id]);
@@ -185,7 +185,7 @@ public class GamesControllerTests : BaseIntegrationTest, IAsyncLifetime
 
         var problem = await response.Content.ReadFromJsonAsync<ValidationProblemDetails>();
         problem.Should().NotBeNull();
-        problem!.Errors.Should().ContainKey(nameof(CreateGameRequest.Title));
+        problem.Errors.Should().ContainKey(nameof(CreateGameRequest.Title));
         problem.Errors.Should().ContainKey(nameof(CreateGameRequest.Description));
 
         var totalGames = await Context.Games.CountAsync();
@@ -211,7 +211,7 @@ public class GamesControllerTests : BaseIntegrationTest, IAsyncLifetime
 
         var responseDto = await response.Content.ReadFromJsonAsync<GameDto>();
         responseDto.Should().NotBeNull();
-        responseDto!.Id.Should().Be(_existingGame.Id.Value);
+        responseDto.Id.Should().Be(_existingGame.Id.Value);
         responseDto.Title.Should().Be(_updatedGameData.Title);
         responseDto.Description.Should().Be(_updatedGameData.Description);
         responseDto.UpdatedAt.Should().NotBeNull();
@@ -349,7 +349,7 @@ public class GamesControllerTests : BaseIntegrationTest, IAsyncLifetime
 
         var problem = await response.Content.ReadFromJsonAsync<ValidationProblemDetails>();
         problem.Should().NotBeNull();
-        problem!.Errors.Should().ContainKey(nameof(UpdateGameRequest.Id));
+        problem.Errors.Should().ContainKey(nameof(UpdateGameRequest.Id));
     }
 
     [Fact]

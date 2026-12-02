@@ -91,7 +91,7 @@ dotnet_diagnostic.IDE0065.severity = error
 
 dotnet_diagnostic.IDE0002.severity = error
 
-dotnet_diagnostic.IDE0005.severity = error
+dotnet_diagnostic.IDE0005.severity = none
 
 dotnet_diagnostic.IDE0059.severity = error
 

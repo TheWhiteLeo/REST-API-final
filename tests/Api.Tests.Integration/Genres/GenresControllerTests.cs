@@ -52,12 +52,12 @@ public class GenresControllerTests(IntegrationTestWebFactory factory)
 
         var responseDto = await response.Content.ReadFromJsonAsync<GenreDto>();
         responseDto.Should().NotBeNull();
-        responseDto!.Id.Should().NotBeEmpty();
+        responseDto.Id.Should().NotBeEmpty();
         responseDto.Name.Should().Be(_newGenre.Name);
 
         var dbGenre = await Context.Genres.FirstOrDefaultAsync(x => x.Id == new GenreId(responseDto.Id));
         dbGenre.Should().NotBeNull();
-        dbGenre!.Name.Should().Be(_newGenre.Name);
+        dbGenre.Name.Should().Be(_newGenre.Name);
         dbGenre.CreatedAt.Kind.Should().Be(DateTimeKind.Utc);
     }
 
@@ -95,7 +95,7 @@ public class GenresControllerTests(IntegrationTestWebFactory factory)
 
         var problem = await response.Content.ReadFromJsonAsync<ValidationProblemDetails>();
         problem.Should().NotBeNull();
-        problem!.Errors.Should().ContainKey(nameof(CreateGenreRequest.Name));
+        problem.Errors.Should().ContainKey(nameof(CreateGenreRequest.Name));
 
         var count = await Context.Genres.CountAsync();
         count.Should().Be(1);
@@ -115,7 +115,7 @@ public class GenresControllerTests(IntegrationTestWebFactory factory)
 
         var problem = await response.Content.ReadFromJsonAsync<ValidationProblemDetails>();
         problem.Should().NotBeNull();
-        problem!.Errors.Should().ContainKey(nameof(CreateGenreRequest.Name));
+        problem.Errors.Should().ContainKey(nameof(CreateGenreRequest.Name));
 
         var count = await Context.Genres.CountAsync();
         count.Should().Be(1);
@@ -135,7 +135,7 @@ public class GenresControllerTests(IntegrationTestWebFactory factory)
 
         var responseDto = await response.Content.ReadFromJsonAsync<GenreDto>();
         responseDto.Should().NotBeNull();
-        responseDto!.Id.Should().Be(_existingGenre.Id.Value);
+        responseDto.Id.Should().Be(_existingGenre.Id.Value);
         responseDto.Name.Should().Be(_existingGenre.Name);
     }
 
@@ -166,6 +166,6 @@ public class GenresControllerTests(IntegrationTestWebFactory factory)
 
         var problem = await response.Content.ReadFromJsonAsync<ValidationProblemDetails>();
         problem.Should().NotBeNull();
-        problem!.Errors.Should().NotBeEmpty();
+        problem.Errors.Should().NotBeEmpty();
     }
 }
