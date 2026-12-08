@@ -1,8 +1,8 @@
+using API.Dtos.Genres;
 using API.Models.Genres;
 using API.Modules.Errors;
 using Application.Common.Interfaces.Queries;
 using Application.Genres.Commands;
-using Application.Genres.Dtos;
 using Domain.Genres;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;

@@ -1,7 +1,7 @@
-using Application.Genres.Dtos;
+using API.Dtos.Genres;
 using Domain.Games;
 
-namespace Application.Games.Dtos;
+namespace API.Dtos.Games;
 
 public record GameDto(
     Guid Id,

@@ -19,14 +19,13 @@ REST API for a **Game Catalog** built with **ASP.NET Core (.NET 10)** following 
 ```text
 src/
   REST-API-final.slnx
-  Gamestore/
-    Domain/          # Entities, strongly-typed IDs, owned value object (no external deps)
-    Application/     # MediatR commands/handlers, DTOs, FluentValidation validators & pipeline,
-                     # LanguageExt error hierarchies, repository/query/service interfaces
-    Infrastructure/  # EF Core PostgreSQL DbContext, snake_case naming, converters,
-                     # entity configurations, migrations, repositories, service stubs
-    API/             # Controllers, request models, validation filter & exception handler,
-                     # centralized error-to-HTTP mapping, Scalar OpenAPI, composition root
+  Domain/          # Entities, strongly-typed IDs, owned value object (no external deps)
+  Application/     # MediatR commands/handlers, FluentValidation validators & pipeline,
+                   # LanguageExt error hierarchies, repository/query/service interfaces
+  Infrastructure/  # EF Core PostgreSQL DbContext, snake_case naming, converters,
+                   # entity configurations, migrations, repositories, service stubs
+  API/             # Controllers, request models & response DTOs, validation filter &
+                   # exception handler, error-to-HTTP mapping, Scalar OpenAPI, composition root
 tests/
   Tests.Data/        # Static test data factories (depends on Domain only)
   Tests.Common/      # IntegrationTestWebFactory (Testcontainers.PostgreSql), BaseIntegrationTest,
@@ -55,7 +54,7 @@ tests/
 
 ## How to Run the API Locally
 
-1. Start a local PostgreSQL instance (matches the default connection string in `src/Gamestore/API/appsettings.Development.json`):
+1. Start a local PostgreSQL instance (matches the default connection string in `src/API/appsettings.Development.json`):
 
    ```bash
    docker run --name gamestore-postgres -e POSTGRES_USER=postgres -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=gamestore_db -p 5432:5432 -d postgres:latest
@@ -64,7 +63,7 @@ tests/
 2. Run the API project (EF Core migrations are applied automatically on startup):
 
    ```bash
-   dotnet run --project src/Gamestore/API/API.csproj
+   dotnet run --project src/API/API.csproj
    ```
 
 3. Open the **Scalar** API documentation UI in Development:
@@ -78,4 +77,3 @@ Integration tests use **Testcontainers.PostgreSql** and do not require a locally
 ```bash
 dotnet test src/REST-API-final.slnx
 ```
-

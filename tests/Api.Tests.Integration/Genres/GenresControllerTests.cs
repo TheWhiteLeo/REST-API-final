@@ -1,7 +1,7 @@
 using System.Net;
 using System.Net.Http.Json;
+using API.Dtos.Genres;
 using API.Models.Genres;
-using Application.Genres.Dtos;
 using Domain.Genres;
 using FluentAssertions;
 using Microsoft.AspNetCore.Mvc;

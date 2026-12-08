@@ -1,9 +1,9 @@
+using API.Dtos.Games;
 using API.Models.Games;
 using API.Modules.Errors;
 using API.Settings;
 using Application.Common.Interfaces.Queries;
 using Application.Games.Commands;
-using Application.Games.Dtos;
 using Domain.Games;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;

@@ -1,9 +1,9 @@
 <Solution>
   <Folder Name="/src/">
-    <Project Path="Gamestore/API/API.csproj" />
-    <Project Path="Gamestore/Application/Application.csproj" />
-    <Project Path="Gamestore/Domain/Domain.csproj" />
-    <Project Path="Gamestore/Infrastructure/Infrastructure.csproj" />
+    <Project Path="API/API.csproj" />
+    <Project Path="Application/Application.csproj" />
+    <Project Path="Domain/Domain.csproj" />
+    <Project Path="Infrastructure/Infrastructure.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="../tests/Api.Tests.Integration/Api.Tests.Integration.csproj" />

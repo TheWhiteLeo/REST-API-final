@@ -1,6 +1,6 @@
 using Domain.Games;
 
-namespace Application.Games.Dtos;
+namespace API.Dtos.Games;
 
 public record GameAttributesDto(
     int? ReleaseYear,

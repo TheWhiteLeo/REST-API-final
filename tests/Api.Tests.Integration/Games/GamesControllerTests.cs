@@ -1,7 +1,7 @@
 using System.Net;
 using System.Net.Http.Json;
+using API.Dtos.Games;
 using API.Models.Games;
-using Application.Games.Dtos;
 using Domain.Games;
 using Domain.Genres;
 using FluentAssertions;

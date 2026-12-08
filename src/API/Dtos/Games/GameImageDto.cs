@@ -1,6 +1,6 @@
 using Domain.Games;
 
-namespace Application.Games.Dtos;
+namespace API.Dtos.Games;
 
 public record GameImageDto(Guid Id, string OriginalName, Guid GameId, string FilePath)
 {

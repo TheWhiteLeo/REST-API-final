@@ -1,6 +1,6 @@
 using Domain.Genres;
 
-namespace Application.Genres.Dtos;
+namespace API.Dtos.Genres;
 
 public record GenreDto(Guid Id, string Name, DateTime CreatedAt)
 {
